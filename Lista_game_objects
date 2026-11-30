@@ -1,0 +1,50 @@
+Jogador e Combate
+Player (Ceet):
+
+Estados e sprites: idle (Ceet-idle.png, 3 frames), roll (Ceet-roll.png, 2 frames), walk_right e walk_left (Ceet-walking_right.png / Ceet-walking_left.png, 5 frames cada), attack (Ceet-attack.png, 4 frames) e roll_attack (Ceet-roll-attack.png, 11 frames).
+
+Atributos e física: vida máxima (100), defesa incremental (+5 por fase no modo pacifista), velocidade horizontal base (200.0 / 210.0), knockback com desaceleração, gravidade, salto com pausa no topo e transição automática para roll ao pular ou cair até o chão.
+
+Combate e combo: dano base no chão (10) e no ar (20), com bônus multiplicador de 1.1x por golpe na sequência de combo até o limite configurado (COMBO_MAXIMO = 10) e janela de invencibilidade após sofrer dano.
+
+Chefes e Inimigos Principais
+BossFinalFrog (Chefe Final da Fase 4):
+
+Atributos: vida total de 300 (VIDA_FROG), com estado enraivecido quando a vida chega a 100 ou menos.
+
+Estados e sprites: idle (Frog-idle.png, 3 frames), preparing (Frog-preparing.png, 6 frames) e jumping (Frog-jumping.png, 8 frames).
+
+Comportamento: delimita uma arena na Fase 4, alterna entre repouso, preparo e salto parabólico direcionado ao jogador com maior tempo no ar e dano de contato (20 durante o salto e 15 no chão).
+
+MinibossWormFase2 (WORM HUNTER — Chefe/Miniboss da Fase 2):
+
+Atributos: vida de 200 (VIDA_WORM_FASE2_BOSS), dano de contato de 20, marcado como chefe (eh_chefe = True) e terrestre (voa = False).
+
+Estados e sprites: rising (worm-rise-anim-boss.png, 7 frames), chasing (worm_walk_anim-boss.png, 6 frames) e burrowing (worm-attack-anim-boss.png, 16 frames).
+
+Comportamento: inicia sua perseguição a partir da posição x = 2500.0 na Fase 2; emerge rapidamente, avança em direção ao ponto em que o jogador estava no momento do surgimento até alcançá-lo (mesmo que o jogador se mova depois) e então se enterra para repetir o ciclo.
+
+Outros Inimigos e Minibosses Configurados:
+
+Worm: inimigo terrestre com 20 de vida (worm_walk_anim.png, 6 frames), usado em patrulhas no chão e em plataformas.
+
+BlueFly (MinibossFly e BlueFly comum): inimigo voador (blue-fly-boss-attack-anim.png e blue_fly_attack_anim.png, 3 frames; 120 de vida no miniboss e 20 no padrão).
+
+Mushroom: inimigo terrestre com 40 de vida e animações de caminhada (mushroom_walk_anim.png, 8 frames), corrida (Mushroom-Run.png, 8 frames) e esmagado (mushroom_crushed_anim.png, 6 frames).
+
+Cenário, Plataformas e Acessórios
+Plataforma (herda de GameObject):
+
+Representa o chão base de cada fase (Floor-cave.png, Floor.png, Floor-bank.png) e as plataformas elevadas por fase (Tiles-cave-1/2/3.png e Tiles-swamp-1/2/3.png, com dimensões como 150x40, 200x40 e 300x40).
+
+Suporta colisão lateral, colisão por baixo (teto) e apoio para o jogador e inimigos.
+
+GatilhoFase:
+
+Objeto de transição posicionado ao final da rota da fase para avançar à próxima fase quando o jogador o alcança.
+
+AcessorioDecorativo:
+
+Elementos visuais intangíveis posicionados no chão, sobre plataformas ou à frente delas para compor o cenário sem colisão física com o jogador (Mushroom-1/2/3.png, grass-short.png, log-fallen.png, Tree-1/2/3.png, Ridge.png, Ridge-1.png e Ridge-2.png).   
+player.py
++ 3
