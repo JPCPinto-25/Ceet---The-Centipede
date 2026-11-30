@@ -46,5 +46,3 @@ Objeto de transição posicionado ao final da rota da fase para avançar à pró
 AcessorioDecorativo:
 
 Elementos visuais intangíveis posicionados no chão, sobre plataformas ou à frente delas para compor o cenário sem colisão física com o jogador (Mushroom-1/2/3.png, grass-short.png, log-fallen.png, Tree-1/2/3.png, Ridge.png, Ridge-1.png e Ridge-2.png).   
-player.py
-+ 3
