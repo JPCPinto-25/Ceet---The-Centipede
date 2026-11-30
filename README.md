@@ -14,3 +14,5 @@ rendermos a ele e a sua maldade, ou sermos diferentes e escolhermos ser somente 
 
 O jogo foi feito para ser fácil, para que jogadores com menor habilidade motora como eu, possam aproveitar o jogo sem se frustrar, e relaxar,
 tendo uma boa experiência com este jogo.
+
+O Power-PPlay foi usado neste projeto, o pygame-1.9.6 foi usado neste projeto.
